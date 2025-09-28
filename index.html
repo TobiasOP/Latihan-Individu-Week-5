@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Website Multi-Halaman</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <a onclick="showPage('registrasi')">Form Registrasi</a>
+    <a onclick="showPage('kodepos')">Pencarian Kode Pos</a>
+    <a onclick="showPage('dropdown')">List Dropdown Dinamis</a>
+  </header>
+
+  <!--Halaman Form Registrasi-->
+  <div id="registrasi" class="page active">
+    <h2>Form Registrasi Mahasiswa</h2>
+    <form>
+      <label>Nama Mahasiswa:</label><br>
+      <input type="text" id="nama" onkeyup="showSuggestions(this.value)">
+      <div id="suggestions" class="suggestions"></div><br>
+
+      <label>NIM:</label><br>
+      <input type="text"><br>
+
+      <label>Mata Kuliah:</label><br>
+      <input type="text"><br>
+
+      <label>Dosen:</label><br>
+      <input type="text"><br><br>
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <!--Halaman Pencarian Kode Pos-->
+  <div id="kodepos" class="page">
+    <h2>Pencarian Kode Pos</h2>
+    <label>Provinsi:</label><br>
+    <select id="provinsi" onchange="loadKabupaten()">
+      <option value="">-- Pilih Provinsi --</option>
+      <option value="Jawa Barat">Jawa Barat</option>
+      <option value="DKI Jakarta">DKI Jakarta</option>
+    </select><br>
+
+    <label>Kabupaten/Kota:</label><br>
+    <select id="kabupaten" onchange="loadKecamatan()">
+      <option value="">-- Pilih Kabupaten/Kota --</option>
+    </select><br>
+
+    <label>Kecamatan:</label><br>
+    <select id="kecamatan" onchange="showKodePos()">
+      <option value="">-- Pilih Kecamatan --</option>
+    </select><br><br>
+
+    <div id="hasil"></div>
+  </div>
+
+  <!--Halaman Dropdown Dinamis-->
+  <div id="dropdown" class="page">
+    <h2>List Dropdown Dinamis</h2>
+    <label>Pilih Kategori:</label><br>
+    <select id="kategori" onchange="loadSubKategori()">
+      <option value="">-- Pilih --</option>
+      <option value="Buah">Buah</option>
+      <option value="Hewan">Hewan</option>
+    </select><br>
+
+    <label>Sub Kategori:</label><br>
+    <select id="subkategori">
+      <option value="">-- Pilih --</option>
+    </select>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
